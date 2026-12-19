@@ -1,0 +1,8 @@
+# Override สำหรับรันบน Podman (Linux ที่มี SELinux)
+# วิธีใช้: podman compose -f docker-compose.yml -f docker-compose.podman.yml up -d
+services:
+  dito-sdk:
+    volumes:
+      - ./config:/opt/dito/config:ro,Z
+      - ./work:/var/opt/dito:rw,Z
+      - ./log:/var/log/dito:rw,Z

@@ -1,0 +1,36 @@
+services:
+  dito-sdk:
+    image: docker.io/jaturon2526/itext-dito-sdk-mac-arm64:2.4.2
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: dito-sdk
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+    ports:
+      # ผูกเฉพาะ 127.0.0.1 เพื่อความปลอดภัยสำหรับ Local Lab (ป้องกันการเข้าถึงจากวง LAN)
+      - "127.0.0.1:8070:8080" # Application API Port (/api/*)
+      - "127.0.0.1:8071:8081" # Admin Port (/healthcheck, /metrics)
+    restart: unless-stopped
+    environment:
+      - TZ=Asia/Bangkok
+    volumes:
+      # แยก path ชัดเจน ไม่ซ้อนทับกัน (/opt/dito/config vs /var/opt/dito)
+      - ./config:/opt/dito/config:ro
+      - ./work:/var/opt/dito:rw
+      - ./log:/var/log/dito:rw
+    networks:
+      - itextnet
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO /dev/null http://127.0.0.1:8081/healthcheck || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+
+networks:
+  itextnet:
+    name: itextnet
+    driver: bridge

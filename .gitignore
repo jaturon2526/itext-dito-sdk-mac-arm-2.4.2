@@ -1,0 +1,18 @@
+# Runtime & generated data
+log/
+work/
+
+# Secrets & commercial licenses (NEVER commit)
+config/license.json
+*license*.json
+!config/license.json.example
+
+# Commercial binary artifacts (do not commit proprietary JARs to Git)
+*.jar
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/

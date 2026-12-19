@@ -1,0 +1,13 @@
+.git
+.github
+.gitignore
+.gitattributes
+.dockerignore
+.DS_Store
+log
+work
+config/license.json
+config/license.json.example
+README.md
+ReadMe.txt
+docker-compose*.yml

@@ -1,0 +1,11 @@
+{
+  "_comment": "Copy this file to config/license.json and replace with your real iText DITO license from the iText Customer Portal. NEVER commit config/license.json to Git.",
+  "product": "dito-sdk",
+  "licensee": "YOUR_ORGANIZATION_NAME",
+  "key": "REPLACE_WITH_YOUR_ITEXT_DITO_LICENSE_KEY",
+  "licenseType": "trial",
+  "productVersion": {
+    "major": 2,
+    "minor": 4
+  }
+}

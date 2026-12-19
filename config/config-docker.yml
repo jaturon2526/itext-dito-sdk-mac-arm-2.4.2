@@ -1,0 +1,30 @@
+server:
+  applicationConnectors:
+    - type: http
+      port: 8080
+  adminConnectors:
+    - type: http
+      port: 8081
+  requestLog:
+    appenders:
+      - type: file
+        currentLogFilename: /var/log/dito/dito-request-current.log
+        archivedLogFilenamePattern: /var/log/dito/dito-request-%d.log.gz
+        archivedFileCount: 14
+  rootPath: /api/
+
+logging:
+  level: INFO
+  loggers:
+    # เปลี่ยนเป็น DEBUG ชั่วคราวเมื่อต้องการไล่ปัญหา template/license
+    com.itextpdf: INFO
+  appenders:
+    - type: console
+    - type: file
+      currentLogFilename: /var/log/dito/dito-pdf-producer-current.log
+      archivedLogFilenamePattern: /var/log/dito/dito-pdf-producer-%d.log.gz
+      archivedFileCount: 14
+
+licenseFile: /opt/dito/config/license.json
+userConfigurationFile: /opt/dito/config/user.config.yml
+workDirectory: /var/opt/dito
